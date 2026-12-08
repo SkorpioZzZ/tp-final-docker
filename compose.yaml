@@ -1,8 +1,17 @@
 services:
+  traefik:
+    build:
+      context: .
+      dockerfile: docker/traefik/Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - nginx1
+      - nginx2
+      - mailpit
+
   nginx1:
     image: nginx:1.27-alpine
-    ports:
-      - "8081:80"
     environment:
       PHP_HOST: php1
     volumes:
@@ -13,8 +22,6 @@ services:
 
   nginx2:
     image: nginx:1.27-alpine
-    ports:
-      - "8082:80"
     environment:
       PHP_HOST: php2
     volumes:
@@ -50,6 +57,11 @@ services:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     volumes:
       - mysql-data:/var/lib/mysql
+
+  mailpit:
+    build:
+      context: .
+      dockerfile: docker/mailpit/Dockerfile
 
 volumes:
   mysql-data:

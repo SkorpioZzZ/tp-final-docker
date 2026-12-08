@@ -1,0 +1,32 @@
+http:
+  routers:
+    site1:
+      rule: "Host(`site1.localhost`)"
+      entryPoints: [web]
+      service: site1
+    site2:
+      rule: "Host(`site2.localhost`)"
+      entryPoints: [web]
+      service: site2
+    mail:
+      rule: "Host(`mail.localhost`)"
+      entryPoints: [web]
+      service: mailpit
+    dashboard:
+      rule: "Host(`traefik.localhost`)"
+      entryPoints: [web]
+      service: api@internal
+
+  services:
+    site1:
+      loadBalancer:
+        servers:
+          - url: "http://nginx1:80"
+    site2:
+      loadBalancer:
+        servers:
+          - url: "http://nginx2:80"
+    mailpit:
+      loadBalancer:
+        servers:
+          - url: "http://mailpit:8025"

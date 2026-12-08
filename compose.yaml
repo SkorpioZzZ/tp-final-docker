@@ -27,6 +27,8 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
+    environment:
+      SERVER_LABEL: "Serveur 1"
     volumes:
       - ./:/var/www/html
 
@@ -34,6 +36,8 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
+    environment:
+      SERVER_LABEL: "Serveur 2"
     volumes:
       - ./:/var/www/html
 
